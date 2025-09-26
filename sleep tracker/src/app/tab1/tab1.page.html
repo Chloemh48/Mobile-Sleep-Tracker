@@ -1,0 +1,45 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Sleep Tracker
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div style="padding: 10px">
+    <mat-card class="demo-inline-calendar-card">
+      <mat-calendar
+        (selectedChange)="handleClickDate($event)"
+        [(selected)]="selected"></mat-calendar>
+    </mat-card>
+  </div>
+  <div style="padding: 10px; margin-top: 20px">
+    <mat-card *ngFor="let sleepItem of sleepDataOfSelectedDate" class="demo-inline-calendar-card">
+      <ion-item *ngIf="activeSleepData">
+        <ion-label>
+          {{getDuration(sleepItem)}}
+        </ion-label>
+        <div style="display: flex; align-items: center;" slot="end">
+          {{ getStartDateString(sleepItem) }} - {{getEndDateString(sleepItem)}}
+          <ion-button
+            (click)="handleClickSleepiness(sleepItem)"
+            color="dark" style="margin-left: 10px">
+            Sleepiness
+          </ion-button>
+        </div>
+      </ion-item>
+      <ion-item color="success" *ngFor="let item of getSleepiness(sleepItem)">
+        <ion-label >
+          {{item.summaryString()}}
+        </ion-label>
+      </ion-item>
+
+      <ion-item *ngIf="!activeSleepData">
+        <ion-label>
+          No sleep data
+        </ion-label>
+      </ion-item>
+    </mat-card>
+  </div>
+</ion-content>

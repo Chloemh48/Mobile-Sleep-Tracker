@@ -1,0 +1,29 @@
+<ion-content>
+  <div class="night-container">
+    <h1 class="night-title">Good night</h1>
+    <div class="moon-container">
+      <ion-icon name="moon-outline"></ion-icon>
+      <span class="time">
+        {{currentTime | date: 'HH:mm'}}
+      </span>
+    </div>
+    <div class="sleep-duration">
+      <p>Sleep duration</p>
+      <span>
+         {{durationStr}}
+      </span>
+    </div>
+    <ion-button
+      (click)="startSleep()"
+      *ngIf="sleepState === 'ready'" expand="block" color="dark" class="stop-tracking">Start tracking</ion-button>
+    <ion-button
+      (click)="pauseSleep()"
+      *ngIf="sleepState === 'sleeping'" expand="block" color="dark" class="stop-tracking">Pause</ion-button>
+    <ion-button
+      (click)="goOnSleep()"
+      *ngIf="sleepState === 'pause'" expand="block" color="dark" class="stop-tracking">Go on</ion-button>
+    <ion-button
+      (click)="stopSleep()"
+      *ngIf="sleepState === 'sleeping'" expand="block" color="dark" class="stop-tracking">Stop</ion-button>
+  </div>
+</ion-content>

@@ -1,0 +1,53 @@
+.night-container {
+  background: url("/assets/sleep.jpg");
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  background-size: cover;
+}
+
+.night-title {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.alarm-time {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.moon-container {
+  margin-top: 5rem;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  ion-icon {
+    font-size: 4rem;
+    margin-right: 1rem;
+  }
+
+  .time {
+    font-size: 2rem;
+  }
+}
+
+.sleep-duration {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+
+  span {
+    padding: 3px 30px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    font-size: 0.8rem;
+  }
+}
+
+.stop-tracking {
+  width: 80%;
+}

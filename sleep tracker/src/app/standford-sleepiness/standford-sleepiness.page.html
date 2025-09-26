@@ -1,0 +1,20 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Sleepiness Scale</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="survey-container">
+    <h2 class="survey-question">How do you feel right now?</h2>
+    <ion-list class="survey-list">
+      <ion-radio-group [(ngModel)]="selectedValue">
+        <ion-item class="option-item" *ngFor="let value of scaleValues; let i = index" >
+          <ion-label class="option-label" text-wrap>{{ value }}</ion-label>
+          <ion-radio slot="start"  [value]="i"></ion-radio>
+        </ion-item>
+      </ion-radio-group>
+    </ion-list>
+    <ion-button expand="block" (click)="logSleepinessData()" class="submit-button">Submit</ion-button>
+  </div>
+</ion-content>
